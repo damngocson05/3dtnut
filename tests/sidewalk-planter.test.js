@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import { CURB_GOLD, sidewalkPaving } from '../src/world/sidewalk-style.js';
+import { sidewalkPlantingSampler, sidewalkPlanterFit, syncTreePlanter } from '../src/world/sidewalk-planter.js';
+
+const data = {id:'test-tree',kind:'flamboyant-real',x:0,y:.4,z:0,scale:1};
+const flat = (x,z)=>Math.abs(x)<1.5 && Math.abs(z)<5 ? .4 : undefined;
+test('finished sidewalk is detected across transformed geometry, not grass or hidden pieces',()=>{
+  const g=new THREE.Group();
+  const geo=new THREE.BoxGeometry(3,.4,12);
+  const walk=new THREE.Mesh(geo,sidewalkPaving()); walk.position.set(4,.2,-9);
+  g.add(walk,new THREE.Mesh(geo,new THREE.MeshStandardMaterial()));
+  const hidden=walk.clone(); hidden.position.x=9; hidden.visible=false; g.add(hidden);
+  const sample=sidewalkPlantingSampler([g]);
+  assert.ok(Math.abs(sample(4,-9)-.4)<1e-6);
+  assert.equal(sample(0,0),undefined);
+  assert.equal(sample(9,-9),undefined);
+});
+test('footprint fits the tile edge, rejects the road and elevated overlays',()=>{
+  const top=(x,z)=>flat(x,z)??.2;
+  assert.equal(sidewalkPlanterFit(data,flat,top).radius,.67);
+  assert.equal(sidewalkPlanterFit({...data,kind:'staked',x:1.01},flat,top).radius,.36);
+  assert.equal(sidewalkPlanterFit({...data,x:1.01},flat,top),null);
+  assert.equal(sidewalkPlanterFit({...data,x:1.36},flat,top),null);
+  assert.equal(sidewalkPlanterFit({...data,x:2,y:.2},flat,top),null);
+  assert.equal(sidewalkPlanterFit(data,flat,()=>.52),null);
+  assert.equal(sidewalkPlanterFit({...data,kind:'lamp'},flat,top),null);
+  assert.equal(sidewalkPlanterFit({...data,y:1},flat,top),null);
+});
+test('planter follows a tree without duplicates and closes its downhill side',()=>{
+  const slope=(x,z)=>flat(x,z)===undefined?undefined:.4+x*.12;
+  const node=new THREE.Group(); node.add(new THREE.Group()); node.position.y=.4;
+  const part={...data,scale:1.35}; node.scale.setScalar(part.scale);
+  for(let i=0;i<4;i++) syncTreePlanter(node,part,slope,slope);
+  const [tree,pot]=node.children;
+  const flare=new THREE.Object3D(); flare.userData.treeRootFlare=1.02; tree.add(flare);
+  syncTreePlanter(node,part,slope,slope);
+  assert.ok(flare.scale.x<1);
+  const box=new THREE.Box3().setFromObject(pot);
+  assert.equal(node.children.length,2);
+  assert.equal(pot.children[2].material.color.getHex(),CURB_GOLD);
+  assert.ok(box.min.y<.4-pot.scale.x*1.35*.12);
+  assert.ok(box.max.y>.58 && box.max.y<.72);
+  assert.ok(tree.position.y>0);
+  syncTreePlanter(node,{...part,x:2},slope,slope);
+  assert.equal(node.children.length,1);
+  assert.equal(tree.position.y,0);
+  assert.equal(flare.scale.x,1);
+  syncTreePlanter(node,part,slope,slope);
+  assert.equal(node.children.length,2);
+});

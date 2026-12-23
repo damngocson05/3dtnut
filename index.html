@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>TNUT 3D - Khám Phá ĐH Kỹ Thuật Công Nghiệp</title>
+  <link rel="stylesheet" href="/src/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏫</text></svg>">
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <dialog id="campus-map" aria-label="Bản đồ TNUT">
+    <div class="map-header">
+      <strong>Bản đồ khuôn viên TNUT</strong>
+      <button type="button" aria-label="Đóng bản đồ">Đóng · Esc</button>
+    </div>
+    <div class="map-surface"></div>
+    <div class="map-key">
+      <span>Bạn</span><span>Tòa nhà</span><span>Ký túc xá</span><span>Cổng</span>
+    </div>
+    <p aria-live="polite">Chọn một tòa nhà để dịch chuyển</p>
+  </dialog>
+
+  <dialog id="building-info" aria-labelledby="building-info-title">
+    <header class="building-info-header">
+      <div>
+        <h2 id="building-info-title"></h2>
+        <p id="building-info-facts" hidden></p>
+      </div>
+      <button id="building-info-close" type="button" autofocus>Đóng</button>
+    </header>
+    <div id="building-info-view" class="building-info-body">
+      <p id="building-info-description"></p>
+      <div id="building-info-gallery" class="building-photos"></div>
+      <button id="building-info-edit" class="building-action-primary" type="button">Chỉnh sửa thông tin</button>
+    </div>
+    <form id="building-info-form" class="building-info-body" hidden>
+      <fieldset>
+        <label for="building-info-notes">Mô tả công trình</label>
+        <textarea id="building-info-notes" maxlength="3000" rows="4"></textarea>
+        <label for="building-info-files">Thêm ảnh thực tế</label>
+        <input id="building-info-files" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple
+          aria-describedby="building-info-photo-help">
+        <p id="building-info-photo-help">Tối đa 6 ảnh, 8 MB mỗi ảnh. Ảnh và mô tả tự lưu vào SQLite trên máy chạy TNUT.</p>
+        <div id="building-info-photo-list" class="building-photos edit-photos"></div>
+        <div class="building-info-actions">
+          <button id="building-info-discard" type="button" hidden>Bỏ phần chưa lưu</button>
+          <button class="building-action-primary" type="submit">Xong</button>
+        </div>
+      </fieldset>
+    </form>
+    <p id="building-info-status" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <!-- HUD -->
+  <div id="hud">
+    <button id="nearby-building" type="button" aria-haspopup="dialog" aria-controls="building-info" hidden>
+      <strong></strong>
+      <span>Xem thông tin <span aria-hidden="true">↗</span></span>
+    </button>
+    <div class="hud-top-left">
+      <div class="hud-card title-card">
+        <h1>🏫 TNUT 3D Campus</h1>
+        <button id="btn-fullscreen" class="fullscreen-button" aria-label="Chơi toàn màn hình ngang" hidden>⛶</button>
+        <p class="subtitle">ĐH Kỹ thuật Công nghiệp Thái Nguyên</p>
+      </div>
+    </div>
+
+    <!-- Minimap & Editor Button -->
+    <div class="hud-top-right">
+      <div class="minimap-container">
+        <canvas id="minimap-canvas" width="540" height="540" aria-label="Bản đồ khuôn viên TNUT"></canvas>
+        <div class="minimap-label">
+          <button type="button" class="map-open" aria-haspopup="dialog"><kbd>M</kbd> Bản đồ</button>
+          <button type="button" class="map-mode" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/><circle cx="10" cy="10" r="2"/></svg>
+            <span>Toàn khu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Speedometer & Coordinates -->
+    <div class="hud-bottom-left">
+      <div class="speed-card">
+        <span id="speed-val">0</span>
+        <span class="speed-unit">KM/H</span>
+      </div>
+      <div class="coord-card">
+        <span id="movement-mode" class="movement-mode">🚶 ĐI BỘ · SPACE: nhảy · F: bay</span>
+        <span class="coord-label">📍 VỊ TRÍ NHÂN VẬT</span>
+        <div class="coord-values">
+          <span>X: <b id="hud-car-x">0.0</b></span>
+          <span>Cao: <b id="hud-car-y">0.0</b>m</span>
+          <span>Z: <b id="hud-car-z">0.0</b></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls hints -->
+    <div class="hud-bottom-center">
+      <div class="controls-guide">
+        <span class="control-group"><span class="key-badge">WASD / ↑↓←→</span> Di chuyển</span>
+        <span class="control-group"><span class="key-badge">SHIFT</span> Chạy</span>
+        <span class="control-group"><span class="key-badge">SPACE</span> Nhảy / Bay lên</span>
+        <span class="control-group"><span class="key-badge">F</span> Bật/tắt bay</span>
+        <span class="control-group"><span class="key-badge">CTRL</span> Hạ xuống</span>
+        <span class="control-group">Kéo chuột để nhìn quanh</span>
+        <span class="control-group"><span class="key-badge">R</span> Về điểm đầu</span>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Controls -->
+    <div id="mobile-controls">
+      <div class="joystick-wrap">
+        <div id="move-joystick" aria-label="Joystick di chuyển 360 độ, đẩy xa tâm để chạy" role="group">
+          <span class="joystick-guide" aria-hidden="true">↑</span>
+          <span id="joystick-knob" aria-hidden="true"></span>
+        </div>
+        <span class="joystick-label">DI CHUYỂN · CHẠM CHẠY ĐỂ BẬT/TẮT</span>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-look-hint">Vuốt vùng trống để xoay góc nhìn</div>
+
+  <div id="mobile-actions">
+    <button id="btn-fly" class="touch-action-btn" aria-pressed="false">BAY</button>
+    <button id="btn-run" class="touch-action-btn" aria-pressed="false">CHẠY</button>
+    <button id="btn-jump" class="touch-action-btn">NHẢY ↑</button>
+    <button id="btn-descend" class="touch-action-btn" disabled>HẠ ↓</button>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Intro / Start Overlay -->
+  <div id="intro-modal" class="modal-overlay">
+    <div class="modal-box loading-box" role="status" aria-live="polite">
+      <div class="modal-header">
+        <span class="modal-icon">🏫</span>
+        <h2>Tham quan ảo TNUT</h2>
+      </div>
+      <p class="modal-desc">Bạn sẽ tự động vào khuôn viên khi tải xong tài nguyên và chuẩn bị xong đồ họa.</p>
+      <strong id="loading-percent" aria-hidden="true">5%</strong>
+      <div class="loading-track" role="progressbar" aria-label="Tải khuôn viên 3D" aria-valuemin="0" aria-valuemax="100" aria-valuenow="5">
+        <div id="loading-fill"></div>
+      </div>
+      <p id="loading-status">Đang tải dữ liệu…</p>
+      <button id="loading-retry" type="button" hidden onclick="location.reload()">Tải lại</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

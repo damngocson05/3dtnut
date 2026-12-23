@@ -1,0 +1,130 @@
+#building-visit-hud {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: max(128px, 17vh);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 65vw;
+}
+
+#building-visit-hud button, #building-floor-plan button, #building-floor-plan select,
+#campus-destinations button, #campus-tour-caption button, #campus-visit-controls button, #visit-room-card button {
+  padding: 8px 13px;
+  border: 1px solid #6e9da9;
+  border-radius: 8px;
+  background: #193b48;
+  color: #faf7ea;
+  cursor: pointer;
+  font: inherit;
+  pointer-events: auto;
+}
+
+#visit-enter {
+  background: #0e4955 !important;
+  font-weight: 700 !important;
+}
+
+#visit-enter kbd {
+  margin-inline-start: 4px;
+  color: #aed7d7;
+}
+
+#visit-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 10px;
+  background: #102c38ed;
+  font-size: 0.86rem;
+}
+
+#visit-panel[hidden] { display: none; }
+#visit-room { padding-inline: 6px; }
+
+#building-visit-fade {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: #09191f;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+#building-visit-fade.active { opacity: 1; pointer-events: all; }
+
+#building-floor-plan, #campus-destinations, #visit-room-card {
+  width: min(680px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  margin: auto;
+  padding: 16px;
+  border: 1px solid #78959a;
+  border-radius: 13px;
+  background: #15323e;
+  color: #faf7ea;
+}
+
+:is(#building-floor-plan,#campus-destinations,#visit-room-card)::backdrop { background: #081820b9; }
+:is(#building-floor-plan,#campus-destinations,#visit-room-card) header {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;
+}
+#building-floor-plan select { margin-left: 8px; }
+#visit-plan-map { position: relative; min-height: 120px; margin-block: 12px; background: #d8d8bd; color: #16313c; }
+#visit-plan-map button, #visit-plan-map span { position: absolute; overflow: hidden; }
+#visit-plan-map button { border-radius: 0; padding: 1px; background: #236573; }
+#visit-plan-map button:hover { background: #387e89; }
+.plan-hall { top: 18%; inset-inline: 5%; font-size: 0.88rem; text-align: center; }
+.plan-core { bottom: 10%; left: 0; padding: 4px; font-size: 0.76rem; }
+#visit-plan-rooms { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.84rem; }
+
+.campus-visit-mode .hud-bottom-left, .campus-visit-mode .modal-features .feature-item:last-child {
+  display: none !important;
+}
+.campus-visit-mode .title-card h1 { display: flex; align-items: center; gap: 9px; }
+.campus-visit-mode .title-card h1 img { width: clamp(27px, 4vw, 43px); height: auto; }
+#campus-visit-controls { margin-top: 6px; max-width: min(390px, 58vw); font-size: 0.83rem; }
+#campus-visit-location {
+  width: max-content; max-width: 100%; padding: 4px 9px; margin-bottom: 5px; border-radius: 6px;
+  background: #0d2936eb; color: #eaf2e9; overflow-wrap: anywhere;
+}
+#campus-visit-controls > div, #campus-tour-caption > div:last-child { display: flex; flex-wrap: wrap; gap: 5px; }
+#campus-visit-controls button[aria-pressed='true'] { background: #457d71; }
+#campus-destination-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(152px,1fr)); gap: 7px; margin-top: 12px; }
+#campus-destination-list button { text-align: left; }
+#campus-tour-start { background: #2e726e !important; font-weight: 700 !important; }
+#campus-tour-caption {
+  position: absolute; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(370px, 92%); padding: 13px 15px; border-radius: 12px; background: #0d2836ed;
+  border: 1px solid #95cddd54; color: #f7f2df; line-height: 1.4; font-size: .9rem;
+  pointer-events: auto;
+}
+#campus-tour-caption[hidden] { display: none; }
+#campus-tour-caption p:not(:empty) { margin-top: 4px; }
+#campus-tour-caption > div:last-child { margin-top: 10px; }
+#campus-tour-caption button { flex: 1; padding-inline: 4px; }
+#campus-tour-caption strong { color: #a8eadc; }
+body:has(#campus-tour-caption:not([hidden])) :is(
+  .hud-bottom-center, #nearby-building, #building-visit-hud, #campus-visit-location,
+  #campus-visit-menu, #mobile-controls, #mobile-actions, #mobile-look-hint
+) { display: none; }
+#visit-room-card { max-width: 440px; line-height: 1.5; }
+
+@media (pointer: coarse), (max-height: 530px) {
+  #building-visit-hud { bottom: max(12px, env(safe-area-inset-bottom)); max-width: 53vw; font-size: 0.79rem; }
+  #visit-panel { font-size: 0.74rem; justify-content: center; }
+  #campus-visit-controls { font-size: 0.66rem; }
+  #campus-tour-caption {
+    left: max(10px, env(safe-area-inset-left)); bottom: max(8px, env(safe-area-inset-bottom));
+    width: min(310px, 90%); padding: 8px 10px; font-size: .76rem;
+  }
+  #campus-tour-caption > div:last-child { margin-top: 6px; }
+  #campus-visit-controls button, #campus-tour-caption button { padding: 5px 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #building-visit-fade { transition: none; }
+}

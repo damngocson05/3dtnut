@@ -1,0 +1,10 @@
+{
+  "datum": null,
+  "influenceRadius": 80,
+  "points": [],
+  "brush": [],
+  "heightmap": null,
+  "satelliteBounds": null,
+  "axes": [],
+  "notes": "TODO: Điền datum và điểm đo thực theo hệ X/Z của dự án. Thêm hai đầu trục 340,6 m (38,1 và 42,2 m) khi có tọa độ. Các mốc ví dụ chưa được dùng để dựng địa hình."
+}

@@ -1,0 +1,26 @@
+{
+  "quality": "auto", "timeOfDay": 9.5, "seed": 416,
+  "adaptiveResolution": true, "minPixelRatio": 0.70, "targetFPS": 60, "touchFPS": 60,
+  "trees": true, "grass": true, "ground": true, "litter": true, "falling": true, "wind": true,
+  "windDirection": [0.85, 0.42], "windStrength": 0.65, "gustFrequency": 0.85,
+  "grassDensity": 20, "grassHeight": 0.135, "grassChunk": 8,
+  "grassZones": ["Nền cỏ khuôn viên", "terrain-survey", "lawn"],
+  "grassColors": ["#364621", "#a7b95e", "#e0cd84"],
+  "leafColors": ["#bf872c", "#8d4826", "#ae5329", "#949641"],
+  "leafInterval": [0.5,3], "leafRest": [20,60], "leafSpeed": [0.5,1.5],
+  "leafFrequency": 1, "litterPerTree": 90, "fallRadius": 36,
+  "treeMid": 110, "treeFar": 290, "groundStrength": 0.62, "drainSpacing": 22,
+  "profiles": {
+    "low": {"radius": 12, "density": 0.56, "leaves": 48, "near": 16, "limit": 5, "shadow": 512},
+    "medium": {"radius": 21, "density": 0.65, "leaves": 160, "near": 27, "limit": 12, "shadow": 1024},
+    "high": {"radius": 21, "density": 1, "leaves": 360, "near": 36, "limit": 20, "shadow": 2048}
+  },
+  "species": {
+    "xaCu": [12,4.3,0.34,"#608437"],
+    "bang": [8,3.7,0.235,"#779836"],
+    "phuong": [9,5,0.26,"#62952f"],
+    "bangLang": [6,2.4,0.16,"#6e903c"],
+    "hoaSua": [10,3.1,0.24,"#47782e"],
+    "cau": [6,1.85,0.105,"#639539"]
+  }
+}

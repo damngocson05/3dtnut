@@ -1,0 +1,792 @@
+{
+  "version": "user-layout-20261031-v4",
+  "hiddenItems": ["mai-che-ktx-170"],
+  "renumberedDormitories": ["bld-ktx-k4", "978670590", "978670591", "978670592"],
+  "buildingUpdate": {
+    "from": "user-layout-20261031-v3",
+    "ids": [
+      "978670581", "978670582", "978670587", "978670588", "978670596",
+      "978670597", "978670598", "978670599", "978670600", "978670601",
+      "978670602", "978670603", "bld-a-complex", "toa-thi-nghiem"
+    ]
+  },
+  "positions": {
+    "978670581": {
+      "name": "Dãy ki-ốt",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670582": {
+      "name": "Thư viện T1",
+      "x": 0,
+      "y": 0.75,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670583": {
+      "name": "Thư viện T2",
+      "x": 0,
+      "y": 0.75,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670587": {
+      "name": "Giảng đường A10",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670588": {
+      "name": "Giảng đường A9",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670590": {
+      "name": "Ký túc xá K2",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670591": {
+      "name": "Ký túc xá K3",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670592": {
+      "name": "Ký túc xá K4",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "bld-ktx-k4": {
+      "name": "Ký túc xá K1",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670593": {
+      "name": "Ký túc xá K5",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670594": {
+      "name": "Ký túc xá K6",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670596": {
+      "name": "Ký túc xá A5",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670597": {
+      "name": "Ký túc xá A4",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670598": {
+      "name": "Ký túc xá A3",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670599": {
+      "name": "Ký túc xá A2",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670600": {
+      "name": "Ký túc xá A1",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670601": {
+      "name": "Giảng đường A8",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670602": {
+      "name": "Giảng đường A7",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670603": {
+      "name": "Giảng đường A6",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "978670604": {
+      "name": "Khu vực Nhà ăn",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "bld-a-complex": {
+      "x": 4,
+      "y": 0,
+      "z": -14,
+      "rotY": 0,
+      "name": "Giảng đường A11"
+    },
+    "dai-phun-nuoc": {
+      "x": 76,
+      "y": 1.5,
+      "z": 35.5,
+      "rotY": -2.199,
+      "name": "⛲ Đài Phun Nước - Khu Đón Tiếp"
+    },
+    "nha-hieu-bo": {
+      "x": 119.4,
+      "y": 1.5,
+      "z": 66.9,
+      "rotY": -2.214,
+      "name": "🏢 Nhà Hiệu bộ TNUT"
+    },
+    "toa-thi-nghiem": {
+      "x": 169.3,
+      "y": 1.5,
+      "z": 101.6,
+      "rotY": -2.214,
+      "name": "🧪 Tòa Thí nghiệm TNUT"
+    },
+    "toa-a16": {
+      "x": 232.7,
+      "y": 1.5,
+      "z": 148.6,
+      "rotY": -2.214,
+      "name": "🏙️ Tòa nhà A16"
+    },
+    "hoi-truong-lon": {
+      "x": -33,
+      "y": 0,
+      "z": -13,
+      "rotY": -3.787,
+      "name": "Hội Trường Lớn (HTL)"
+    },
+    "soccer-pitches": {
+      "x": -4,
+      "y": 0,
+      "z": -151,
+      "rotY": -3.735,
+      "name": "⚽ Cụm 2 Sân Bóng Đá Mini"
+    },
+    "basketball-court": {
+      "x": -93.2,
+      "y": 0.12,
+      "z": -145.8,
+      "rotY": -5.323,
+      "name": "🏀 Cụm 2 Sân Bóng Rổ & Sân Khấu KTX"
+    },
+    "pickleball-courts": {
+      "x": -161.4,
+      "y": 0.12,
+      "z": -27.3,
+      "rotY": -0.604,
+      "name": "🏓 Cụm 4 Sân Pickleball TNUT"
+    },
+    "nha-de-xe-phan-tang": {
+      "x": 154,
+      "y": 0,
+      "z": -129,
+      "rotY": 0.954,
+      "name": "🛵 Nhà Để Xe Phân Tầng & Ghế Chờ Inox"
+    },
+    "custom-bld-1793355427269": {
+      "name": "Nhà Trực / Ban Đón Tiếp",
+      "x": 53.7,
+      "y": 0,
+      "z": -113.5,
+      "rotY": 0.96
+    },
+    "gate-main": {
+      "x": 78.7,
+      "y": 0,
+      "z": -118.95,
+      "rotY": 2.356592653589793,
+      "name": "⛩️ Cổng Chính (Đường 3 Tháng 2)"
+    },
+    "gate-south": {
+      "x": 243,
+      "y": 1.5,
+      "z": 234.5,
+      "rotY": 0.893,
+      "name": "⛩️ Cổng Nam (Đường Tích Lương)"
+    },
+    "gate-west": {
+      "name": "⛩️ Cổng Tây",
+      "x": -222,
+      "y": 0,
+      "z": -182.6,
+      "rotY": 0.953,
+      "rotDeg": 55
+    },
+    "bac-thang-canh-quan-khu-a": {
+      "x": 70.5,
+      "y": 0,
+      "z": -19.5,
+      "rotY": 2.5535900500422257,
+      "name": "4 bậc xi măng - Khu A"
+    },
+    "nha-de-xe-mai-ton-do-thu-vien": {
+      "name": "Nhà xe máy mái xám - Thư viện",
+      "x": 140,
+      "y": 0.75,
+      "z": -38,
+      "rotY": 0
+    },
+    "bac-thang-canh-quan-dai-lo": {
+      "name": "4 bậc xi măng - Đại lộ",
+      "x": 19.88,
+      "y": 0,
+      "z": 56.54,
+      "rotY": -0.588
+    },
+    "tuong-bao-tnut": {
+      "name": "Hàng Rào & Tường Bao TNUT",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotY": 0
+    },
+    "custom-bld-1793355291052": {
+      "name": "Nhà Thực Hành Mới",
+      "x": -148.9,
+      "y": 0,
+      "z": 183.1,
+      "rotY": -7.047
+    },
+    "tree-boulevard-1": {
+      "name": "🌳 Cây Đa Búp Đỏ #1",
+      "x": 62,
+      "y": 0,
+      "z": -95,
+      "rotY": 0.2
+    },
+    "tree-boulevard-2": {
+      "name": "🌺 Cây Phượng Vĩ #2",
+      "x": 68,
+      "y": 0,
+      "z": -75,
+      "rotY": 0.8
+    },
+    "tree-boulevard-3": {
+      "name": "🌱 Cây Non Cọc Chống #3",
+      "x": 74,
+      "y": 0,
+      "z": -55,
+      "rotY": 1.2
+    },
+    "tree-boulevard-4": {
+      "name": "🌿 Cây Xà Cừ / Bàng #4",
+      "x": 80,
+      "y": 0,
+      "z": -35,
+      "rotY": 0.5
+    },
+    "tree-boulevard-6": {
+      "name": "🌺 Cây Phượng Vĩ #6",
+      "x": 92,
+      "y": 1.5,
+      "z": 5,
+      "rotY": 2.1
+    },
+    "tree-boulevard-7": {
+      "name": "🌴 Cây Cọ Cảnh #7",
+      "x": 76,
+      "y": 0,
+      "z": -95,
+      "rotY": 0.4
+    },
+    "tree-boulevard-8": {
+      "name": "🌺 Cây Phượng Vĩ #8",
+      "x": 82,
+      "y": 0,
+      "z": -75,
+      "rotY": 1.1
+    },
+    "tree-boulevard-9": {
+      "name": "🌱 Cây Non Cọc Chống #9",
+      "x": 88,
+      "y": 0,
+      "z": -55,
+      "rotY": 0.7
+    },
+    "tree-boulevard-10": {
+      "name": "🌿 Cây Xà Cừ / Bàng #10",
+      "x": 94,
+      "y": 0.75,
+      "z": -35,
+      "rotY": 1.9
+    },
+    "tree-boulevard-11": {
+      "name": "🌴 Cây Cọ Cảnh #11",
+      "x": 100,
+      "y": 0.75,
+      "z": -15,
+      "rotY": 0.3
+    },
+    "tree-boulevard-12": {
+      "name": "🌺 Cây Phượng Vĩ #12",
+      "x": 106,
+      "y": 1.5,
+      "z": 5,
+      "rotY": 2.5
+    },
+    "tree-plaza-13": {
+      "name": "🌳 Cây Đa Búp Đỏ #13",
+      "x": 55,
+      "y": 1.5,
+      "z": 20,
+      "rotY": 0.6
+    },
+    "tree-plaza-14": {
+      "name": "🌺 Cây Phượng Vĩ #14",
+      "x": 50,
+      "y": 1.5,
+      "z": 45,
+      "rotY": 1.4
+    },
+    "tree-plaza-15": {
+      "name": "🌱 Cây Non Cọc Chống #15",
+      "x": 105,
+      "y": 1.5,
+      "z": 45,
+      "rotY": 0.9
+    },
+    "tree-plaza-16": {
+      "name": "🌸 Bụi Hoa Ngũ Sắc #16",
+      "x": 65,
+      "y": 1.5,
+      "z": 35,
+      "rotY": 0
+    },
+    "nha-bao-ve-cong-tay-k6": {
+      "name": "Nhà bảo vệ cổng Tây - góc K6",
+      "x": -211.27,
+      "y": 0,
+      "z": -193.13,
+      "rotY": -2.189,
+      "rotDeg": -125
+    },
+    "nha-de-xe-ben-trai-cong-tay": {
+      "name": "Nhà để xe bên trái cổng Tây",
+      "x": -195.72,
+      "y": 0,
+      "z": -213.38,
+      "rotY": -2.077,
+      "rotDeg": -119
+    }
+  },
+  "levels": {
+    "978670581": 4,
+    "978670582": 4,
+    "978670583": 4,
+    "978670587": 5,
+    "978670588": 3,
+    "978670590": 5,
+    "978670591": 5,
+    "978670592": 5,
+    "bld-ktx-k4": 5,
+    "978670593": 5,
+    "978670594": 5,
+    "978670596": 4,
+    "978670597": 4,
+    "978670598": 4,
+    "978670599": 4,
+    "978670600": 4,
+    "978670601": 4,
+    "978670602": 4,
+    "978670603": 4,
+    "978670604": 4,
+    "bld-a-complex": 8,
+    "toa-thi-nghiem": 5,
+    "custom-bld-1793355291052": 3,
+    "custom-bld-1793355427269": 1
+  },
+  "customBuildings": [
+    {
+      "id": "custom-bld-1793355291052",
+      "name": "Nhà Thực Hành Mới",
+      "levels": 3,
+      "width": 24,
+      "depth": 14,
+      "style": "workshop",
+      "x": -148.9,
+      "y": 0,
+      "z": 183.1,
+      "rotY": -7.047
+    },
+    {
+      "id": "custom-bld-1793355427269",
+      "name": "Nhà Trực / Ban Đón Tiếp",
+      "levels": 1,
+      "width": 24,
+      "depth": 14,
+      "style": "modern",
+      "x": 53.7,
+      "y": 0,
+      "z": -113.5,
+      "rotY": 0.96
+    }
+  ],
+  "customTrees": [
+    {
+      "id": "tree-boulevard-1",
+      "name": "🌳 Cây Đa Búp Đỏ #1",
+      "type": "banyan",
+      "scale": 1.1,
+      "hasPit": true,
+      "x": 62,
+      "y": 0,
+      "z": -95,
+      "rotY": 0.2
+    },
+    {
+      "id": "tree-boulevard-2",
+      "name": "🌺 Cây Phượng Vĩ #2",
+      "type": "flamboyant",
+      "scale": 1,
+      "hasPit": true,
+      "x": 68,
+      "y": 0,
+      "z": -75,
+      "rotY": 0.8
+    },
+    {
+      "id": "tree-boulevard-3",
+      "name": "🌱 Cây Non Cọc Chống #3",
+      "type": "staked",
+      "scale": 1,
+      "hasPit": true,
+      "x": 74,
+      "y": 0,
+      "z": -55,
+      "rotY": 1.2
+    },
+    {
+      "id": "tree-boulevard-4",
+      "name": "🌿 Cây Xà Cừ / Bàng #4",
+      "type": "shade",
+      "scale": 1.05,
+      "hasPit": true,
+      "x": 80,
+      "y": 0,
+      "z": -35,
+      "rotY": 0.5
+    },
+    {
+      "id": "tree-boulevard-6",
+      "name": "🌺 Cây Phượng Vĩ #6",
+      "type": "flamboyant",
+      "scale": 1,
+      "hasPit": true,
+      "x": 92,
+      "y": 1.5,
+      "z": 5,
+      "rotY": 2.1
+    },
+    {
+      "id": "tree-boulevard-7",
+      "name": "🌴 Cây Cọ Cảnh #7",
+      "type": "palm",
+      "scale": 1,
+      "hasPit": true,
+      "x": 76,
+      "y": 0,
+      "z": -95,
+      "rotY": 0.4
+    },
+    {
+      "id": "tree-boulevard-8",
+      "name": "🌺 Cây Phượng Vĩ #8",
+      "type": "flamboyant",
+      "scale": 1,
+      "hasPit": true,
+      "x": 82,
+      "y": 0,
+      "z": -75,
+      "rotY": 1.1
+    },
+    {
+      "id": "tree-boulevard-9",
+      "name": "🌱 Cây Non Cọc Chống #9",
+      "type": "staked",
+      "scale": 1,
+      "hasPit": true,
+      "x": 88,
+      "y": 0,
+      "z": -55,
+      "rotY": 0.7
+    },
+    {
+      "id": "tree-boulevard-10",
+      "name": "🌿 Cây Xà Cừ / Bàng #10",
+      "type": "shade",
+      "scale": 1,
+      "hasPit": true,
+      "x": 94,
+      "y": 0.75,
+      "z": -35,
+      "rotY": 1.9
+    },
+    {
+      "id": "tree-boulevard-11",
+      "name": "🌴 Cây Cọ Cảnh #11",
+      "type": "palm",
+      "scale": 1,
+      "hasPit": true,
+      "x": 100,
+      "y": 0.75,
+      "z": -15,
+      "rotY": 0.3
+    },
+    {
+      "id": "tree-boulevard-12",
+      "name": "🌺 Cây Phượng Vĩ #12",
+      "type": "flamboyant",
+      "scale": 1.05,
+      "hasPit": true,
+      "x": 106,
+      "y": 1.5,
+      "z": 5,
+      "rotY": 2.5
+    },
+    {
+      "id": "tree-plaza-13",
+      "name": "🌳 Cây Đa Búp Đỏ #13",
+      "type": "banyan",
+      "scale": 1.2,
+      "hasPit": false,
+      "x": 55,
+      "y": 1.5,
+      "z": 20,
+      "rotY": 0.6
+    },
+    {
+      "id": "tree-plaza-14",
+      "name": "🌺 Cây Phượng Vĩ #14",
+      "type": "flamboyant",
+      "scale": 1.1,
+      "hasPit": false,
+      "x": 50,
+      "y": 1.5,
+      "z": 45,
+      "rotY": 1.4
+    },
+    {
+      "id": "tree-plaza-15",
+      "name": "🌱 Cây Non Cọc Chống #15",
+      "type": "staked",
+      "scale": 0.95,
+      "hasPit": false,
+      "x": 105,
+      "y": 1.5,
+      "z": 45,
+      "rotY": 0.9
+    },
+    {
+      "id": "tree-plaza-16",
+      "name": "🌸 Bụi Hoa Ngũ Sắc #16",
+      "type": "bush",
+      "scale": 1.2,
+      "hasPit": false,
+      "x": 65,
+      "y": 1.5,
+      "z": 35,
+      "rotY": 0
+    }
+  ],
+  "customRoads": [
+    {
+      "id": "road-truc-tay-cong-tay",
+      "type": "road",
+      "name": "Đường trục Tây (Ra Cổng Tây)",
+      "isMainRoad": true,
+      "isConcrete": false,
+      "width": 14,
+      "points": [
+        {
+          "x": 2.1,
+          "z": -24
+        },
+        {
+          "x": -241,
+          "z": -196.6
+        }
+      ],
+      "surfaceType": "asphalt"
+    },
+    {
+      "id": "road-noi-bo-khu-a",
+      "type": "road",
+      "name": "Đường nội bộ Khu A",
+      "isMainRoad": false,
+      "isConcrete": true,
+      "width": 6,
+      "points": [
+        {
+          "x": 35.1,
+          "z": -53
+        },
+        {
+          "x": 46.6,
+          "z": -45
+        },
+        {
+          "x": 58,
+          "z": -37
+        },
+        {
+          "x": 69.5,
+          "z": -28.9
+        },
+        {
+          "x": 80.9,
+          "z": -20.9
+        },
+        {
+          "x": 92.4,
+          "z": -12.9
+        }
+      ]
+    },
+    {
+      "id": "road-thuc-hanh-nam",
+      "type": "road",
+      "name": "Đường vào Khu Thực Hành Mới",
+      "isMainRoad": false,
+      "isConcrete": true,
+      "width": 6,
+      "points": [
+        {
+          "x": -33.7,
+          "z": 28.3
+        },
+        {
+          "x": -42.6,
+          "z": 40.2
+        },
+        {
+          "x": -51.4,
+          "z": 52.1
+        },
+        {
+          "x": -60.3,
+          "z": 64
+        },
+        {
+          "x": -69.1,
+          "z": 75.9
+        },
+        {
+          "x": -78,
+          "z": 87.8
+        },
+        {
+          "x": -86.9,
+          "z": 99.7
+        },
+        {
+          "x": -95.7,
+          "z": 111.7
+        },
+        {
+          "x": -104.6,
+          "z": 123.6
+        },
+        {
+          "x": -113.5,
+          "z": 135.5
+        },
+        {
+          "x": -122.3,
+          "z": 147.4
+        },
+        {
+          "x": -131.2,
+          "z": 159.3
+        },
+        {
+          "x": -140,
+          "z": 171.2
+        },
+        {
+          "x": -148.9,
+          "z": 183.1
+        }
+      ]
+    },
+    {
+      "id": "road-dao-bo-canh-quan",
+      "type": "road",
+      "name": "Đường dạo bộ cảnh quan",
+      "isMainRoad": false,
+      "isConcrete": true,
+      "width": 4,
+      "points": [
+        {
+          "x": 67.5,
+          "z": -15
+        },
+        {
+          "x": 66.6,
+          "z": -13.9
+        },
+        {
+          "x": 58.3,
+          "z": -1.4
+        },
+        {
+          "x": 50.1,
+          "z": 11
+        },
+        {
+          "x": 41.8,
+          "z": 23.4
+        },
+        {
+          "x": 33.6,
+          "z": 35.8
+        },
+        {
+          "x": 25.3,
+          "z": 48.3
+        },
+        {
+          "x": 17.1,
+          "z": 60.7
+        }
+      ]
+    }
+  ]
+}

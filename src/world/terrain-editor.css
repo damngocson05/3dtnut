@@ -1,0 +1,64 @@
+.terrain-editor {
+  box-sizing: border-box;
+  width: min(1120px, 96vw);
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 14px;
+  color: #edf6fa;
+  background: #16252e;
+  border: 1px solid #526874;
+  border-radius: 12px;
+  font: 14px system-ui, sans-serif;
+}
+
+.terrain-editor::backdrop { background: #071218c9; }
+.terrain-editor header,
+.terrain-editor .terrain-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.terrain-editor header { justify-content: space-between; margin-bottom: 10px; }
+.terrain-editor h2 { margin: 0; font-size: 19px; }
+.terrain-editor h3 { margin: 8px 0 4px; font-size: 14px; }
+.terrain-editor .terrain-tools label { display: flex; align-items: center; gap: 5px; }
+.terrain-editor button,
+.terrain-editor input[type="number"],
+.terrain-editor select {
+  color: inherit;
+  border: 1px solid #607682;
+  background: #223743;
+  border-radius: 5px;
+  padding: 5px 7px;
+  font: inherit;
+}
+.terrain-editor input[type="number"] { width: 80px; }
+.terrain-editor input[type="range"] { width: 98px; }
+.terrain-editor button { cursor: pointer; }
+.terrain-editor .terrain-apply { background: #27654d; }
+.terrain-editor a { color: #a9d9f3; }
+.terrain-editor .terrain-map { margin: 9px 0 4px; position: relative; }
+.terrain-editor canvas {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 55dvh, 610px);
+  background: #142329;
+  border-radius: 6px;
+  touch-action: none;
+  cursor: crosshair;
+}
+.terrain-editor aside {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  display: grid;
+  gap: 4px;
+  padding: 6px 9px;
+  background: #0f1d26e6;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.terrain-editor aside label { display: flex; align-items: center; gap: 4px; }
+.terrain-editor p { margin: 5px 0; }
+.terrain-editor .terrain-pointer, .terrain-editor .terrain-measure { font-variant-numeric: tabular-nums; }
+.terrain-editor details { margin: 6px 0 9px; padding: 5px 7px; border: 1px solid #435663; border-radius: 5px; }
+.terrain-editor details div { max-height: 170px; overflow: auto; padding: 4px 0; }
+.terrain-editor table { border-collapse: collapse; }
+.terrain-editor th, .terrain-editor td { padding: 3px 9px; border-bottom: 1px solid #435663; text-align: right; }

@@ -1,0 +1,7 @@
+{
+  "gradingDefaults": { "type": "slope", "runPerRise": 2, "stepHeight": 0.15 },
+  "buildings": [],
+  "yards": [],
+  "roads": [],
+  "notes": "TODO: Thêm floorLevel tuyệt đối theo mực nước biển, dùng id tòa hiện có trong tnut_map.json. Có thể chỉ định polygon riêng cho nền hoặc sân. Các đoạn đào/đắp dùng from, to (m dọc tim đường), offset (m; âm là đào), transition (m) và blendWidth (m)."
+}
